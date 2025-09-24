@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Email Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f5f6fa;
+    }
+    .box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 300px;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #4CAF50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #45a049; }
+    .msg {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .ok { color: green; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Email Validator</h2>
+    <input type="text" id="email" placeholder="Enter your email" />
+    <button onclick="validateEmail()">Check</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <script>
+    function validateEmail() {
+      const email = document.getElementById("email").value.trim();
+      const msg = document.getElementById("msg");
+      
+      const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (email === "") {
+        msg.textContent = "Please enter an email.";
+        msg.className = "msg error";
+      } else if (pattern.test(email)) {
+        msg.textContent = "Valid email!";
+        msg.className = "msg ok";
+      } else {
+        msg.textContent = "Invalid email format.";
+        msg.className = "msg error";
+      }
+    }
+  </script>
+</body>
+</html>
